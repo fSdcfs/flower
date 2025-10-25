@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADMIN-PANNEL</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff0f5;
+      color: #333;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 4rem auto;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .button-group form {
+      display: inline;
+    }
+
+    .admin-btn {
+      background-color: transparent;
+      color: #e91e63;
+      border: 1px solid #e91e63;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .admin-btn:hover {
+      background-color: #ffe4ec;
+    }
+  </style>
+</head>
+<body>
+   <%- include("../partials/navbar") %>
+
+  <div class="container">
+    <h1>Admin Panel</h1>
+
+    <div class="button-group">
+      <form action="/host" method="GET">
+        <button type="submit" class="admin-btn">Host Page</button>
+      </form>
+
+      <form action="/admin" method="GET">
+        <button type="submit" class="admin-btn">Host-setting</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

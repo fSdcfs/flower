@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navbar Test</title>
+  <style>
+    nav a:hover {
+      color: #b0003a !important; /* darker pink */
+    }
+  </style>
+</head>
+<body>
+
+<nav style="background-color: #fff0f5; padding: 1rem; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif; border-bottom: 2px solid #e91e63;">
+  <div style="display: flex; gap: 1rem;">
+    <a href="/" style="text-decoration: none; color: #e91e63; font-weight: bold;">FlowerDecor</a>
+    <a href="/store" style="text-decoration: none; color: #333;">Store</a>
+    <a href="/cart" style="text-decoration: none; color: #333;">Booking</a>
+
+    <% if (isLoggedIn) { %>
+      <a href="/pannel" style="text-decoration: none; color: #333;">Host Pannel</a>
+      <form action="/logout" method="POST" style="margin: 0;">
+        <button type="submit" style="background-color: #e91e63; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">
+          Logout
+        </button>
+      </form>
+    <% } else { %>
+      <a href="/login" style="text-decoration: none; color: #333;">Login</a>
+    <% } %>
+  </div>
+</nav>
+
+</body>
+</html>

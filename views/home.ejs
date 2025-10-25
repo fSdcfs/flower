@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlowerDecor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff0f5;
+      color: #333;
+    }
+
+    /* Hero Section */
+    .hero {
+      width: 100%;
+      height: 100vh;
+      background-image: url('<%= Product[0]?.imageUrl %>');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.2), rgba(233,30,99,0.4));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      padding: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .browse-btn {
+      background-color: white;
+      color: #e91e63;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #e91e63;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Services */
+    .services {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .service-box {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1rem;
+      width: 280px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .service-box img {
+      width: 50px;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-box h3 {
+      color: #e91e63;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Featured Decorations */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .event-card {
+      background-color: white;
+      border: 1px solid #e91e63;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .event-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .event-card p {
+      margin: 0.3rem 0;
+      font-size: 0.95rem;
+    }
+
+    .event-card strong {
+      color: #e91e63;
+    }
+
+    /* Reviews */
+    .review-box {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem auto;
+      max-width: 600px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .review-box p {
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .review-box span {
+      font-weight: bold;
+      color: #e91e63;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.4);
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background-color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      opacity: 0;
+      animation: popupIn 0.5s ease forwards;
+    }
+
+    @keyframes popupIn {
+      0% {
+        transform: translate(-50%, 60%) scale(0.8);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.5rem;
+      color: #e91e63;
+      cursor: pointer;
+    }
+
+    .modal-content img {
+      width: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .modal-content h2 {
+      color: #e91e63;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-content p {
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .modal-content a {
+      display: inline-block;
+      background-color: #e91e63;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include("partials/navbar") %>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Welcome to FlowerDecor 🌸</h1>
+      <p>Plan the perfect floral experience for your event. From vibrant bouquets to elegant installations — we bring your vision to life.</p>
+      <button class="browse-btn" onclick="openModal()">Browse Store</button>
+    </div>
+  </div>
+
+  <!-- Our Services -->
+  <section>
+    <h2>Our Services</h2>
+    <div class="services">
+      <div class="service-box">
+        <img src="/images/icon-bouquet.png" alt="Bouquet Icon">
+        <h3>Custom Bouquets</h3>
+        <p>Tailored floral designs for birthdays, anniversaries, and personal gifts.</p>
+      </div>
+      <div class="service-box">
+        <img src="/images/icon-event.png" alt="Event Icon">
+        <h3>Event Styling</h3>
+        <p>Elegant floral setups for corporate events, parties, and launches.</p>
+      </div>
+      <div class="service-box">
+        <img src="/images/icon-delivery.png" alt="Delivery Icon">
+        <h3>Same-Day Delivery</h3>
+        <p>Fast and fresh delivery across the city with real-time tracking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Decorations -->
+  <section>
+    <h2>Featured Decorations</h2>
+    <div class="event-grid">
+      <% Product.forEach(item => { %>
+        <div class="event-card">
+          <% if (item.imageUrl) { %>
+            <img src="<%= item.imageUrl %>" alt="Event
+                      <img src="<%= item.imageUrl %>" alt="Event Image">
+          <% } %>
+          <p><strong>Event:</strong> <%= item.eventName %></p>
+          <p><strong>Location:</strong> <%= item.location %></p>
+          <p><strong>Cost:</strong> ₹<%= item.price %></p>
+          <p><strong>Notes:</strong> <%= item.notes %></p>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Customer Reviews -->
+  <section>
+    <h2>Customer Reviews</h2>
+    <div class="review-box">
+      <p>"Absolutely breathtaking arrangements! My guests couldn’t stop talking about the flowers."</p>
+      <span>- Priya S.</span>
+    </div>
+    <div class="review-box">
+      <p>"Fast delivery, beautiful packaging, and the flowers lasted for days. Highly recommend!"</p>
+      <span>- Arjun M.</span>
+    </div>
+    <div class="review-box">
+      <p>"They understood my vision perfectly and brought it to life. Thank you FlowerDecor!"</p>
+      <span>- Neha R.</span>
+    </div>
+  </section>
+
+  <!-- Auto-Opening Modal Popup -->
+  <div id="storeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Flower Icon">
+      <h2>Welcome to FlowerDecor 🌸</h2>
+      <p>Explore our beautiful floral events and decorations.</p>
+      <a href="/store">Go to Store</a>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      document.getElementById('storeModal').style.display = 'block';
+    };
+
+    function openModal() {
+      document.getElementById('storeModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('storeModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

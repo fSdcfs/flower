@@ -1,0 +1,25 @@
+{
+  "name": "flower",
+  "version": "1.0.0",
+  "description": "Flower Deco web app with session login, host dashboard, and EJS frontend",
+  "main": "app.js",
+  "type": "commonjs",
+  "author": "Nepthon Galstaun",
+  "license": "ISC",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "connect-mongodb-session": "^5.0.0",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mongoose": "^8.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

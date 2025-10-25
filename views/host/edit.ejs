@@ -1,0 +1,42 @@
+<form action="/host/<%= editing ? 'edit' : '' %>" method="POST"
+  style="background-color: #fff0f5; padding: 2rem; border-radius: 8px; max-width: 600px; margin: 2rem auto; font-family: sans-serif; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+  <input type="hidden" name="_id" value="<%= editing ? item._id : '' %>" />
+
+  <h2 style="color: #e91e63; margin-bottom: 1rem;">Host a Flower Event</h2>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="eventName" style="display: block; margin-bottom: 0.5rem; color: #333;">Event Name</label>
+    <input type="text" id="eventName" name="eventName" value="<%= item?.eventName ?? '' %>"
+      style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="location" style="display: block; margin-bottom: 0.5rem; color: #333;">Location</label>
+    <input type="text" id="location" name="location" value="<%= item?.location ?? '' %>"
+      style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="imageUrl" style="display: block; margin-bottom: 0.5rem; color: #333;">Image URL</label>
+    <input type="text" id="imageUrl" name="imageUrl" value="<%= item?.imageUrl ?? '' %>" placeholder="https://example.com/image.jpg"
+      style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="price" style="display: block; margin-bottom: 0.5rem; color: #333;">Decoration Cost (₹)</label>
+    <input type="text" id="price" name="price" value="<%= item?.price ?? '' %>" placeholder="e.g. 5000"
+      style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="notes" style="display: block; margin-bottom: 0.5rem; color: #333;">Additional Notes</label>
+    <textarea id="notes" name="notes" rows="4"
+      style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;"><%= item?.notes ?? '' %></textarea>
+  </div>
+
+  <button type="submit"
+    style="background-color: #e91e63; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer;">
+    <%= editing ? 'Update Event' : 'Submit Event' %>
+  </button>
+</form>

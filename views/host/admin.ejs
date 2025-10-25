@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store | FlowerDecor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff0f5;
+      color: #333;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    h2 {
+      color: #e91e63;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .event-card {
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e91e63;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .event-card p {
+      margin: 0.2rem 0;
+    }
+
+    .event-card strong {
+      color: #e91e63;
+    }
+
+    .event-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+
+    .button-group {
+      margin-top: 0.8rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      background-color: transparent;
+      color: #e91e63;
+      border: 1px solid #e91e63;
+      padding: 0.4rem 0.9rem;
+      border-radius: 5px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #ffe4ec;
+    }
+
+    .delete-form {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include("../partials/navbar") %>
+
+  <main>
+    <h2>Available Flower Events</h2>
+
+    <% Product.forEach(item => { %>
+      <div class="event-card">
+        <p><strong>Event Name:</strong> <%= item.eventName %></p>
+        <p><strong>Location:</strong> <%= item.location %></p>
+        <p><strong>Decoration Cost:</strong> ₹<%= item.price %></p>
+        <p><strong>Notes:</strong> <%= item.notes %></p>
+
+        <% if (item.imageUrl) { %>
+          <img src="<%= item.imageUrl %>" alt="Event Image">
+        <% } %>
+
+        <div class="button-group">
+          <a href="/host/edit/<%= item._id %>?editing=true" class="btn">Edit</a>
+
+          <form action="/delete/<%= item._id %>" method="POST" class="delete-form">
+            <button type="submit" class="btn">Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </main>
+
+</body>
+</html>
